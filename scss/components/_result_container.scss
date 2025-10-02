@@ -1,0 +1,65 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.counter-results-container {
+  display: grid;
+  gap: 16px;
+  @include respond(medium, min) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.result-container {
+  border-radius: 12px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  gap: 8px;
+  color: $clr-dm-dark-text;
+  padding: 20px;
+}
+
+.result-container span {
+  @include text-preset(typo.$text-preset-1-mobile);
+  @include respond(medium, min) {
+    @include text-preset(typo.$text-preset-1);
+  }
+}
+
+.result-container p {
+  @include text-preset(typo.$text-preset-3);
+}
+
+.purple {
+  background-color: $clr-purple;
+  background-image: url("../assets/images/pattern-character-count.svg");
+  background-repeat: no-repeat;
+  background-position: calc(100% + 51px);
+  background-size: contain;
+}
+
+.yellow {
+  background-color: $clr-yellow;
+  background-image: url("../assets/images/pattern-word-count.svg");
+  background-repeat: no-repeat;
+  background-position: calc(100% + 51px);
+  background-size: contain;
+}
+
+.orange {
+  background-color: $clr-orange;
+  background-image: url("../assets/images/pattern-sentence-count.svg");
+  background-repeat: no-repeat;
+  background-position: calc(100% + 51px);
+  background-size: contain;
+}
+
+.counter-results {
+  margin-top: 24px;
+  margin-bottom: 32px;
+  @include respond(medium, min) {
+    margin-bottom: 0;
+  }
+}

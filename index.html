@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Character counter</title>
+  </head>
+  <body>
+    <div class="site-wrapper">
+      <header>
+        <img
+          src="./assets/images/logo-dark-theme.svg"
+          class="logo"
+          id="logo"
+          width="185"
+          height="30"
+          loading="eager"
+          decoding="async"
+          alt="Character Counter logo"
+        />
+        <button
+          type="button"
+          id="modeToggle"
+          class="mode-btn"
+          aria-label="Toggle Light Mode"
+        >
+          <img
+            src="./assets/images/icon-sun.svg"
+            alt="Light Mode"
+            width="20"
+            height="20"
+            loading="eager"
+            decoding="async"
+          />
+        </button>
+      </header>
+      <main>
+        <section
+          id="characterCounter"
+          class="character-counter"
+          aria-labelledby="character-counter-heading"
+        >
+          <h1 id="character-counter-heading">
+            Analyze your text <span>in real-time.</span>
+          </h1>
+          <div class="inputs-container">
+            <div class="input-group">
+              <label for="text-input" class="visually-hidden"
+                >Enter your text</label
+              >
+              <textarea
+                id="text-input"
+                placeholder="Start typing here... (or paste your text)"
+                rows="7"
+              ></textarea>
+              <div id="limitMessage" class="hidden">
+                <p>
+                  <span
+                    ><img src="./assets/images/icon-info.svg" alt=""
+                  /></span>
+                  Limit reached! Your text exceeds 300 characters.
+                </p>
+              </div>
+            </div>
+
+            <div class="options-row">
+              <fieldset>
+                <legend class="visually-hidden">Options</legend>
+                <div class="option">
+                  <input
+                    type="checkbox"
+                    id="exclude-spaces"
+                    name="exclude-spaces"
+                  />
+                  <label for="exclude-spaces">
+                    <span class="custom-checkbox">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="13"
+                        fill="none"
+                        viewBox="0 0 12 13"
+                        class="checkmark"
+                      >
+                        <path
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.667"
+                          d="M10 3.5 4.5 9 2 6.5"
+                        />
+                      </svg>
+                    </span>
+                    Exclude spaces</label
+                  >
+                </div>
+
+                <div class="option limit-field">
+                  <input
+                    type="checkbox"
+                    id="set-limit"
+                    name="set-limit"
+                    aria-controls="limit-input"
+                    aria-expanded="false"
+                  />
+                  <label for="set-limit">
+                    <span class="custom-checkbox">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="13"
+                        fill="none"
+                        viewBox="0 0 12 13"
+                        class="checkmark"
+                      >
+                        <path
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.667"
+                          d="M10 3.5 4.5 9 2 6.5"
+                        />
+                      </svg>
+                    </span>
+                    Set character limit
+                  </label>
+
+                  <div id="limit-input-wrapper" hidden>
+                    <label for="limit-input" class="visually-hidden"
+                      >Character limit:</label
+                    >
+                    <input type="number" id="limit-input" min="1" />
+                  </div>
+                </div>
+              </fieldset>
+              <p>
+                Approx. reading time: <span id="readingTime">0 minute</span>
+              </p>
+            </div>
+          </div>
+          <div class="counter-results-container">
+            <div class="result-container purple">
+              <span id="totalCharacters">00</span>
+              <p>Total Characters</p>
+            </div>
+            <div class="result-container yellow">
+              <span id="wordCount">00</span>
+              <p>Word Count</p>
+            </div>
+            <div class="result-container orange">
+              <span id="sentenceCount">00</span>
+              <p>Sentence Count</p>
+            </div>
+          </div>
+        </section>
+        <section
+          id="characterCounterResults"
+          class="counter-results"
+          aria-labelledby="counter-results-heading"
+        >
+          <h2 id="counter-results-heading">Letter Density</h2>
+          <p id="startTyping">
+            No characters found. Start typing to see letter density.
+          </p>
+          <ul id="letterDensity"></ul>
+          <button id="showAllLettersBtn" style="display: none">
+            See more
+            <span id="arrow"
+              ><svg
+                width="12"
+                height="7"
+                viewBox="0 0 12 7"
+                class="arrow-image"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5.71875 6.375L1.09375 1.78125C0.9375 1.65625 0.9375 1.40625 1.09375 1.25L1.71875 0.65625C1.875 0.5 2.09375 0.5 2.25 0.65625L6 4.34375L9.71875 0.65625C9.875 0.5 10.125 0.5 10.25 0.65625L10.875 1.25C11.0312 1.40625 11.0312 1.65625 10.875 1.78125L6.25 6.375C6.09375 6.53125 5.875 6.53125 5.71875 6.375Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </button>
+        </section>
+      </main>
+    </div>
+    <script src="./main.js"></script>
+  </body>
+</html>

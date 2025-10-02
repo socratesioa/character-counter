@@ -1,0 +1,202 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.inputs-container {
+  margin-top: 40px;
+  @include respond(large, min) {
+    margin-top: 48px;
+  }
+}
+
+textarea {
+  background-color: $clr-dm-text-bg;
+  border: 2px solid $clr-dm-text-border;
+  color: $clr-dm-body-text;
+  @include text-preset(typo.$text-preset-3);
+  resize: none;
+  outline: none;
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+textarea:hover {
+  background-color: $clr-dm-text-border;
+  border: 2px solid $clr-dm-input-border;
+}
+
+textarea:focus-visible {
+  outline: 2px solid $clr-deep-purple;
+  box-shadow: 0 0 10px 0 $clr-purple;
+}
+
+body.light textarea {
+  background-color: $clr-lm-text-bg;
+  border: 2px solid $clr-lm-text-border;
+  color: $neutral700;
+}
+
+body.light textarea:hover {
+  background-color: $clr-lm-text-border;
+  border: 2px solid $clr-lm-text-border;
+}
+
+body.light textarea:focus-visible {
+  outline: 2px solid $clr-deep-purple;
+  box-shadow: 0 0 10px 0 $clr-purple;
+}
+
+textarea::placeholder {
+  color: $clr-dm-body-text;
+}
+
+body.light textarea::placeholder {
+  color: $clr-lm-text-color;
+}
+
+#limitMessage p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: $clr-orange;
+  margin-top: 12px;
+}
+
+#limitMessage img {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  border: 1px solid $clr-orange;
+  box-shadow: 0 0 8px 0 $clr-orange;
+}
+
+body.light .error {
+  border: 1px solid $clr-red;
+  box-shadow: 0 0 8px 0 $clr-red;
+}
+
+.options-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  @include respond(medium, min) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  @include respond(large, min) {
+    margin-bottom: 48px;
+  }
+}
+
+fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  @include respond(medium, min) {
+    flex-direction: row;
+  }
+}
+
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#limit-input {
+  width: 55px;
+  height: 29px;
+  border-radius: 6px;
+  padding: 4px 12px;
+  border: 1px solid $clr-dm-input-border;
+  background-color: transparent;
+  color: $clr-white;
+  @include text-preset(typo.$text-preset-4);
+  outline: none;
+}
+
+#limit-input:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid $clr-purple;
+}
+
+body.light #limit-input {
+  color: $clr-lm-body-text;
+}
+
+.option input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.custom-checkbox {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid $clr-dm-body-text;
+  border-radius: 4px;
+}
+
+.custom-checkbox .checkmark {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+}
+
+.option input[type="checkbox"]:checked + label .custom-checkbox {
+  background-color: $clr-purple;
+  border-color: $clr-purple;
+}
+
+.option input[type="checkbox"]:checked + label .checkmark {
+  opacity: 1;
+  color: $clr-dm-body-bg;
+}
+
+.option input[type="checkbox"]:checked + label .custom-checkbox:hover {
+  background-color: $clr-deep-purple;
+  border-color: $clr-deep-purple;
+}
+
+.option input[type="checkbox"]:focus-visible + label .custom-checkbox {
+  background-color: $clr-white;
+  border: 2px solid $clr-dm-body-text;
+  outline-offset: 2px;
+  outline: 2px solid $clr-white;
+}
+
+body.light
+  .option
+  input[type="checkbox"]:focus-visible
+  + label
+  .custom-checkbox {
+  outline-offset: 0;
+  outline: 2px solid $clr-purple;
+}
+
+.option input[type="checkbox"]:checked:focus-visible + label .custom-checkbox {
+  background-color: $clr-purple;
+  border: 2px solid $clr-purple;
+  border: 2px solid $clr-dm-body-text;
+  outline-offset: 0;
+  outline: 2px solid $clr-purple;
+}

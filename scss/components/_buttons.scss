@@ -1,0 +1,64 @@
+@use "../abstracts" as *;
+@use "../base/typography" as typo;
+
+.mode-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $clr-dm-btn-bg;
+  color: $clr-white;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  cursor: pointer;
+  @include respond(medium, min) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.mode-btn img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  @include respond(medium, min) {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.mode-btn:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid $clr-purple;
+}
+
+body.light .mode-btn {
+  background-color: $clr-lm-btn-bg;
+}
+
+#showAllLettersBtn {
+  @include text-preset(typo.$text-preset-3);
+  margin-top: 20px;
+  cursor: pointer;
+  background: none;
+  outline: none;
+  border: none;
+  color: $clr-dm-body-text;
+  gap: 8px;
+  align-items: center;
+}
+
+#showAllLettersBtn:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid $clr-purple;
+}
+
+body.light #showAllLettersBtn {
+  color: $clr-lm-body-text;
+}
+
+.arrow-image {
+  display: block;
+}
